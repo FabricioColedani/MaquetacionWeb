@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Maquetación Web - Guía de Exposición</title>
+    <style>
+        /* ==========================================
+           1. RESETEO Y CONFIGURACIÓN BASE (El Salvavidas)
+           ========================================== */
+        * {
+            box-sizing: border-box; /* Aplicamos el salvavidas globalmente */
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Contenedor de la Guía */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Secciones de los Especialistas */
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid #2a5298;
+        }
+
+        .section-card h2 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #eef2f7;
+            padding-bottom: 10px;
+        }
+
+        .specialist-badge {
+            display: inline-block;
+            background-color: #eef2f7;
+            color: #2a5298;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .demo-box {
+            background-color: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .code-caption {
+            font-family: monospace;
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* ==========================================
+           2. ESTILOS ESPECÍFICOS DE LOS EJEMPLOS
+           ========================================== */
+
+        /* --- EJEMPLO 1: MODELO DE CAJA (FABRI) --- */
+        .box-content-box {
+            box-sizing: content-box; /* Por defecto */
+            width: 250px;
+            height: 100px;
+            padding: 20px;
+            border: 10px solid #ef4444;
+            background-color: #fecaca;
+            margin-bottom: 20px;
+        }
+
+        .box-border-box {
+            box-sizing: border-box; /* El Salvavidas */
+            width: 250px;
+            height: 100px;
+            padding: 20px;
+            border: 10px solid #10b981;
+            background-color: #a7f3d0;
+        }
+
+        /* --- EJEMPLO 2: BLOQUE VS LÍNEA (FABRI) --- */
+        .demo-block {
+            display: block;
+            background-color: #3b82f6;
+            color: white;
+            padding: 10px;
+            margin: 10px 0;
+            width: 70%; /* Se le puede dar ancho */
+        }
+
+        .demo-inline {
+            display: inline;
+            background-color: #ec4899;
+            color: white;
+            padding: 15px; /* El padding vertical se encimará horriblemente */
+            margin: 20px;  /* El margen vertical será ignorado */
+            width: 500px;  /* Esto se ignora por completo */
+            height: 200px; /* Esto se ignora por completo */
+        }
+
+        .demo-inline-block {
+            display: inline-block;
+            background-color: #8b5cf6;
+            color: white;
+            padding: 10px 20px;
+            margin: 10px;
+            width: 200px; /* ¡Respeta las dimensiones sin romper la línea! */
+            text-align: center;
+        }
+
+        /* --- EJEMPLO 3: POSICIONAMIENTO (NICO, TOMI Y CHIMBO) --- */
+        .parent-relative {
+            position: relative;
+            height: 200px;
+            background-color: #e2e8f0;
+            border: 2px solid #94a3b8;
+        }
+
+        .element-relative {
+            position: relative;
+            top: 20px;
+            left: 30px;
+            background-color: #f59e0b;
+            color: white;
+            padding: 10px;
+            width: 200px;
+        }
+
+        .element-absolute {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: #ef4444;
+            color: white;
+            padding: 10px;
+        }
+
+        /* Botón de Whatsapp Simulado (Fixed) */
+        .element-fixed {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            text-decoration: none;
+            z-index: 9999; /* Chimbo: Asegura ir por encima de todo */
+        }
+
+        /* Cabecera Sticky de ejemplo dentro de su contenedor */
+        .container-sticky {
+            height: 150px;
+            overflow-y: scroll;
+            border: 1px solid #cbd5e1;
+            background: white;
+        }
+
+        .element-sticky {
+            position: sticky;
+            top: 0;
+            background-color: #06b6d4;
+            color: white;
+            padding: 8px;
+            font-weight: bold;
+        }
+
+        /* --- EJEMPLO 4: FLEXBOX (ROMÁN Y UZIEL) --- */
+        .flex-container {
+            display: flex;
+            flex-direction: row; /* Eje principal horizontal */
+            justify-content: space-between; /* Distribuye espacio */
+            align-items: center; /* Alineación vertical al centro */
+            gap: 15px; /* Espaciado uniforme */
+            background-color: #1e293b;
+            padding: 15px;
+            border-radius: 6px;
+            min-height: 100px;
+        }
+
+        .flex-item {
+            background-color: #38bdf8;
+            color: #1e293b;
+            padding: 15px;
+            font-weight: bold;
+            border-radius: 4px;
+            text-align: center;
+            flex: 1;
+        }
+
+        /* Uziel: Rompiendo la regla del padre con align-self */
+        .flex-item.rebelde {
+            align-self: flex-start; 
+            background-color: #f43f5e;
+            color: white;
+        }
+
+        /* --- EJEMPLO 5: CSS GRID (UZIEL Y NICO F) --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales con 'fr' */
+            gap: 15px;
+            background-color: #0f172a;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .grid-item {
+            background-color: #a7f3d0;
+            color: #065f46;
+            padding: 25px;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        /* Hacemos que un elemento abarque más espacio de la matriz */
+        .grid-item.grande {
+            grid-column: span 2;
+            background-color: #34d399;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#" class="element-fixed">
+        <span style="font-size: 1.2rem;">💬</span> Soporte (Fixed)
+    </a>
+
+    <header>
+        <h1>Laboratorio en Vivo: Maquetación Web</h1>
+        <p>Inspecciona y aprende el comportamiento nativo del navegador expuesto por el equipo.</p>
+    </header>
+
+    <div class="container">
+
+        <div class="section-card">
+            <h2>1. El Modelo de Caja & Box-Sizing</h2>
+            <div class="specialist-badge">Expone: Fabri</div>
+            <p>Ambas cajas tienen configurado en CSS un <code>width: 250px</code>, <code>padding: 20px</code> y <code>border: 10px</code>. Mira cómo cambia su tamaño real según el modelo:</p>
+            
+            <div class="demo-box">
+                <div class="code-caption">box-sizing: content-box; /* Por defecto (Mide 310px totales) */</div>
+                <div class="box-content-box">Content Box</div>
+
+                <div class="code-caption">box-sizing: border-box; /* El Salvavidas (Mide 250px exactos) */</div>
+                <div class="box-border-box">Border Box</div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>2. Elementos en Bloque, Línea e Híbridos</h2>
+            <div class="specialist-badge">Expone: Fabri</div>
+            <p>Observa el comportamiento nativo de cada tipo de visualización:</p>
+            
+            <div class="demo-box">
+                <div class="code-caption">display: block; /* Ocupa todo el ancho, respeta dimensiones */</div>
+                <div class="demo-block">Bloque A (width: 70%)</div>
+                <div class="demo-block">Bloque B (width: 70%)</div>
+
+                <div class="code-caption" style="margin-top: 20px;">display: inline; /* En línea, ignora dimensiones y márgenes verticales */</div>
+                <div style="margin: 25px 0;">
+                    Texto antes... 
+                    <div class="demo-inline">Línea A</div> 
+                    <div class="demo-inline">Línea B</div> 
+                    ...texto después. (Verás que el padding se encima con las líneas de arriba/abajo).
+                </div>
+
+                <div class="code-caption" style="margin-top: 25px;">display: inline-block; /* El Híbrido: En línea pero con cuerpo propio */</div>
+                <div>
+                    <div class="demo-inline-block">Botón 1 (inline-block)</div>
+                    <div class="demo-inline-block">Botón 2 (inline-block)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>3. Posicionamientos (Static, Relative, Absolute, Fixed, Sticky)</h2>
+            <div class="specialist-badge">Expone: Nico, Tomi & Chimbo</div>
+            <p>Manipulación del flujo normal del documento y el viewport:</p>
+            
+            <div class="demo-box">
+                <div class="code-caption">Contenedor Padre (Position: Relative)</div>
+                <div class="parent-relative">
+                    
+                    <div class="element-relative">
+                        Relative (Movido top:20px, left:30px de su origen)
+                    </div>
+                    
+                    <div class="element-absolute">
+                        Absolute (Anclado abajo a la derecha de su padre relative)
+                    </div>
+                </div>
+
+                <div class="code-caption" style="margin-top: 20px;">Position: Sticky (Híbrido)</div>
+                <p style="font-size: 0.9rem; margin-bottom: 5px;">Haz scroll dentro de esta pequeña caja para ver cómo el título se queda "pegado" arriba temporalmente:</p>
+                <div class="container-sticky">
+                    <div class="element-sticky">Cabecera Sticky (Se queda fija aquí)</div>
+                    <p style="padding: 10px;">Contenido flotante...</p>
+                    <p style="padding: 10px;">Más contenido para generar scroll...</p>
+                    <p style="padding: 10px;">Fin del contenedor.</p>
+                </div>
+
+                <p style="margin-top: 15px; font-style: italic; font-size: 0.9.rem;">*Nota: El botón de "Soporte" abajo a la derecha de la pantalla usa <strong>position: fixed</strong> y <strong>z-index</strong> para flotar sobre toda la página.</p>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>4. Flexbox (Ejes y Alineación Unidimensional)</h2>
+            <div class="specialist-badge">Expone: Román & Uziel</div>
+            <p>Distribución dinámica del espacio en un solo eje (Fila):</p>
+            
+            <div class="demo-box">
+                <div class="code-caption">display: flex; justify-content: space-between; align-items: center;</div>
+                <div class="flex-container">
+                    <div class="flex-item">Caja 1</div>
+                    <div class="flex-item rebelde">Caja 2 (align-self: flex-start)</div>
+                    <div class="flex-item">Caja 3</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>5. CSS Grid (Estructuras Bidimensionales)</h2>
+            <div class="specialist-badge">Expone: Uziel & Nico F</div>
+            <p>Maquetación por matriz utilizando la unidad de fracción dinámica (<code>fr</code>):</p>
+            
+            <div class="demo-box">
+                <div class="code-caption">display: grid; grid-template-columns: repeat(3, 1fr);</div>
+                <div class="grid-container">
+                    <div class="grid-item">A (1 fr)</div>
+                    <div class="grid-item">B (1 fr)</div>
+                    <div class="grid-item">C (1 fr)</div>
+                    <div class="grid-item grande">D (Ocupa 2 columnas / span 2)</div>
+                    <div class="grid-item">E (1 fr)</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
